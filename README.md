@@ -1,15 +1,20 @@
-# airoh-paper
+# mario-skills.paper
 
-The hub of a study: one article, built as a [Jupyter Book 2](https://jupyterbook.org) site and published to GitHub Pages by GitHub Actions, and every repository it depends on pinned to a commit. Part of the airoh family of templates:
+The hub of the **mario-skills** study, working title *Continual learning of mario skills, fast and slow*.
 
-| Template | A project made from it | Visibility | Role |
+The study develops a multilayer memory system for a fast and slow VLA model. The fast component takes frames and text, and outputs actions. The slow component reads memories and prompts the fast system. A third, "consolidation" system commits episodes to memory and aggregates semantic memories of scenes, enemies, patterns or any arbitrary entities, linked in a graph. The consolidator also produces lessons that are context-dependent and are injected into the prompt of the slow model. Finally, lessons and episodes can be used to produce skills, which the slow system can load or has by default. The four layers are thus episodes, semantic memories, lessons and skills. The memory system is connected to theories of empirical pragmatism, and a full ablation measures the impact of each layer on the MariHA benchmark.
+
+This repository holds one article, built as a [Jupyter Book 2](https://jupyterbook.org) site and published to GitHub Pages by GitHub Actions, and pins every repository it depends on to a commit. It is made from the [`airoh-paper`](https://github.com/airoh-pipeline/airoh-paper) template, part of the airoh family:
+
+| Repository | Template | Visibility | Role |
 |---|---|---|---|
-| [`airoh-project`](https://github.com/airoh-pipeline/airoh-project) | `<study>.<analysis>` | project's choice | One analysis: heavy, hardened with containers and datalad |
-| `airoh-paper` (this one) | `<study>.paper` | public | The article: light, built by GitHub Actions from what the analyses committed |
-| `airoh-handbook` | `<study>.handbook` | project's choice | Design, decisions, roadmap, log of runs |
-| `airoh-paper-review` | `<study>.paper.review` | **always private** | Co-authors, emails, reviewer feedback |
-
-To start a study from this template, ask Claude Code to run the `init-airoh-paper` skill (`.claude/skills/init-airoh-paper/`): it asks for the study's details, proposes the companion repositories, and creates nothing without your explicit yes. Each companion then sets itself up with its own init skill (`init-airoh-handbook`, `init-airoh-paper-review`), which the hub's skill follows in that companion's clone.
+| `mario-skills.paper` (this one) | `airoh-paper` | public | The article: light, built by GitHub Actions from what the analyses committed |
+| [`mario-skills.handbook`](https://github.com/mario-skills/mario-skills.handbook) | `airoh-handbook` | private | Design, decisions, roadmap, log of runs |
+| `mario-skills.paper.review` | `airoh-paper-review` | **always private** | Co-authors, emails, reviewer feedback |
+| [`mario-skills.memories`](https://github.com/mario-skills/mario-skills.memories) | [`airoh-project`](https://github.com/airoh-pipeline/airoh-project) | public | A throw-away library with clean modular code for the memory system |
+| [`mario-skills.baselines`](https://github.com/mario-skills/mario-skills.baselines) | `airoh-project` | public | The slow and fast systems alone: no memory, no consolidation |
+| [`mario-skills.experiments`](https://github.com/mario-skills/mario-skills.experiments) | `airoh-project` | public | Experiments with incrementally more complicated memory layers, compared with the MariHA benchmark's results and with human players |
+| [MariHA](https://github.com/courtois-neuromod/MariHA) | (reused) | public | The benchmark: pinned here as a plain data repository, and used as a sub-repository by the baselines and the experiments |
 
 ## Quick start
 
@@ -50,7 +55,7 @@ data/<name>/  handbook/  review/   clones made by `invoke fetch`, gitignored
 ```
 
 - **The article computes nothing.** Every number is an `{eval}` expression and every figure is drawn from a table that a component committed. `paper/_results.py` is the only reader.
-- **Components are pinned in `invoke.yaml`**, not as git submodules. `invoke bump --components demo` moves a pin once the component's work is pushed.
+- **Components are pinned in `invoke.yaml`**, not as git submodules. `invoke bump --components <name>` moves a pin once the component's work is pushed.
 - **The heavy work, and its hardening, live in the components.** Containers and datalad make an analysis reproducible; the hub only clones each one at its pin and reads what it committed. The hub can be hardened the same way, with a container for its build.
 - **A component must commit the tables the article reads.** The published build fetches components and never runs them. `invoke verify` warns about an article that reads a file a component computed but did not commit.
 

@@ -13,15 +13,15 @@ component_runner: uv run invoke
 # `invoke fetch`, never needed to build the article. A relative URL resolves against
 # this repository's origin, like a git submodule URL.
 handbook:
-  url: ../airoh-handbook.git
-  commit: a8a053185da8776dbd4223773ee738a227b80e2f
+  url: ../mario-skills.handbook.git
+  commit: 557fb8754771b31b983c5d5a32343a2e9a4ef4ff
   path: handbook
 
 # The private review repository (co-authors, emails, reviewer comments).
 # Optional, and never pinned: a collaborator without access gets a warning and
 # carries on. When it is cloned, `invoke verify` checks nothing of it leaked here.
 review:
-  url: ../airoh-paper-review.git
+  url: ../mario-skills.paper.review.git
   path: review
 
 # The components, in the order `invoke run --components all` runs them.
@@ -30,9 +30,23 @@ review:
 # `tasks: false` marks a plain data repository (cloned, never invoked).
 # `source: /path` symlinks an existing clone instead of cloning.
 components:
-  demo:
-    url: https://github.com/airoh-pipeline/airoh-project.git
-    commit: 34ca7ad9685f36b0181ddc5c29ddc312a12c542c
+  # A throw-away library with clean modular code for the memory system.
+  memories:
+    url: https://github.com/mario-skills/mario-skills.memories.git
+    commit: 8317408f21531d54b56cdf72ce462d549482f975
+  # The slow and fast systems alone: no memory, no consolidation.
+  baselines:
+    url: https://github.com/mario-skills/mario-skills.baselines.git
+    commit: 2a01f2a595761afad36871c6802e0bb8b7cedf85
+  # Experiments with incrementally more complicated memory layers.
+  experiments:
+    url: https://github.com/mario-skills/mario-skills.experiments.git
+    commit: 26e81c87b4e556e45d36f82651ecf8be5bf482f0
+  # The MariHA benchmark: reused, never invoked from here.
+  mariha:
+    url: https://github.com/courtois-neuromod/MariHA.git
+    commit: af6065b85d1a88ef5639fe3e8e33283b43e58f6e
+    tasks: false
 
 # `invoke verify` settings — all optional. See CLAUDE.md, "Verification".
 verify:

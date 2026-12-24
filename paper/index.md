@@ -6,9 +6,7 @@ kernelspec:
 
 +++ {"part": "abstract"}
 
-*(The abstract, written by the author.)* This template is an article from code: every
-number and figure below is read from a table committed by one of the study's
-components, pinned at a commit in `invoke.yaml`.
+*(The abstract, written by the author.)*
 
 +++
 
@@ -24,23 +22,12 @@ from _results import RESULTS
 
 ## Introduction
 
-A Jupyter Book 2 article. It computes nothing: each analysis lives in its own
-repository, and the article reads what it committed.
+*(Written by the author.)*
 
 ## Results
 
-The demo component simulated {eval}`RESULTS.n_values` values, with a mean of
-{eval}`RESULTS.mean_value`. Both numbers are typed nowhere: they are read from
-`data/demo/output_data/simulation_output.csv` when the article is built.
-
-:::{figure} #fig-demo-cell
-:label: fig-demo
-
-The simulated values, redrawn from the demo component's table
-(`data/demo/output_data/simulation_output.csv`). The page that draws it is
-[](figure_demo.md).
-:::
+*(No result yet: the pinned analyses still hold their template. Every number here will be an `{eval}` expression on
+`RESULTS`, read from a table a component committed.)*
 
 The commit of each component the article was built from is listed in
 [](provenance.md).
-
