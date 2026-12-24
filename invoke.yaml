@@ -14,7 +14,7 @@ component_runner: uv run invoke
 # this repository's origin, like a git submodule URL.
 handbook:
   url: ../mario-skills.handbook.git
-  commit: 14662e2ac0fef537c9d9491f744d680a25c0f9af
+  commit: b1c8b39ce40e7b0fc0d81c7f0b9f64f0f99202e9
   path: handbook
 
 # The private review repository (co-authors, emails, reviewer comments).
@@ -37,7 +37,7 @@ components:
   # The slow and fast systems alone: no memory, no consolidation.
   baselines:
     url: https://github.com/mario-skills/mario-skills.baselines.git
-    commit: 2a01f2a595761afad36871c6802e0bb8b7cedf85
+    commit: 54f78a670fb41f301beb1d543851d58131c2b813
   # Experiments with incrementally more complicated memory layers.
   experiments:
     url: https://github.com/mario-skills/mario-skills.experiments.git

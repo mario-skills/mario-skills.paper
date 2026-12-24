@@ -26,7 +26,7 @@ from _results import RESULTS
 
 ## Results
 
-*(No result yet: the pinned analyses still hold their template. Every number here will be an `{eval}` expression on
+*(No result yet: the pinned analyses have committed no table yet. Every number here will be an `{eval}` expression on
 `RESULTS`, read from a table a component committed.)*
 
 The commit of each component the article was built from is listed in
