@@ -74,7 +74,7 @@ never runs an analysis. It can be hardened the same way, with a container for it
 
 ## Verification
 
-`invoke verify` checks that the hub is consistent: `components`, `article`, `handbook_link`, `privacy`, then the generic airoh checks (`task_list`, `dependencies`, `doc_paths`, `config_keys`, `tracked_size`, `lint`). README.md documents what each hub check fails on. It is not part of `run`. The `/verify` skill adds the judgment layer: numbers typed by hand, prose against the tables it cites, captions against the component's `data/<name>/output_data/CONTENT.md`, statements that contradict an accepted handbook decision.
+`invoke verify` checks that the hub is consistent: `components`, `article`, `handbook_link`, `privacy`, then the generic airoh checks (`task_list`, `dependencies`, `doc_paths`, `config_keys`, `tracked_size`, `lint`). README.md documents what each hub check fails on. It is not part of `run`. The `/verify` skill adds the judgment layer: numbers typed by hand, prose against the tables it cites, captions against the component's `data/<name>/output_data/CONTENT.md`, statements that contradict an accepted handbook decision, and the components against the handbook (a run with no entry, a setting no record carries, an open question a run has answered), which the mechanical `handbook_link` check cannot see.
 
 Run `invoke verify` before committing, and keep README.md and this file current in the same commit as any change to tasks, layout or components.
 

@@ -70,6 +70,8 @@ data/<name>/  handbook/  review/   clones made by `invoke fetch`, gitignored
 | `handbook_link` | there is no `handbook:` entry, or a run entry of the handbook names a commit found in no repository here. |
 | `privacy` | an address or a reviewer quote from `review/` appears in a tracked file (runs only where `review/` is cloned). |
 
+`handbook_link` compares commits and dates only: it stays green while a component is run, or its settings change, and the handbook is not told. The `/verify` skill reads the components against the handbook for that (a run with no entry, a setting no record carries, an open question a run has answered), along with the article against its tables.
+
 ## Licence
 
 Code: MIT (see `LICENSE`). Article text: CC-BY-4.0, as declared in `myst.yml`.
