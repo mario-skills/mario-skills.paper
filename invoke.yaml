@@ -14,7 +14,7 @@ component_runner: uv run invoke
 # this repository's origin, like a git submodule URL.
 handbook:
   url: ../mario-skills.handbook.git
-  commit: 557fb8754771b31b983c5d5a32343a2e9a4ef4ff
+  commit: 14662e2ac0fef537c9d9491f744d680a25c0f9af
   path: handbook
 
 # The private review repository (co-authors, emails, reviewer comments).
