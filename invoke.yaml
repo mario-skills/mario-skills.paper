@@ -37,7 +37,7 @@ components:
   # The slow and fast systems alone: no memory, no consolidation.
   baselines:
     url: https://github.com/mario-skills/mario-skills.baselines.git
-    commit: 7d22d795f2e266fcb549d8704feef1a5cf751fde
+    commit: 2128696d595ad119474b1ca8eb81ba29b514b273
   # Experiments with incrementally more complicated memory layers.
   experiments:
     url: https://github.com/mario-skills/mario-skills.experiments.git
