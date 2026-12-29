@@ -14,7 +14,7 @@ component_runner: uv run invoke
 # this repository's origin, like a git submodule URL.
 handbook:
   url: ../mario-skills.handbook.git
-  commit: 568621fa52c7cd6b4c3d96fc56b80176dcde4238
+  commit: 998a97289e8ecddc4dd145b5ddddcd11b1146987
   path: handbook
 
 # The private review repository (co-authors, emails, reviewer comments).
@@ -37,15 +37,16 @@ components:
   # The slow and fast systems alone: no memory, no consolidation.
   baselines:
     url: https://github.com/mario-skills/mario-skills.baselines.git
-    commit: 2128696d595ad119474b1ca8eb81ba29b514b273
+    commit: 6fcf36a5fe5c8fa656d45ff3b583699ea53edb5f
   # Experiments with incrementally more complicated memory layers.
   experiments:
     url: https://github.com/mario-skills/mario-skills.experiments.git
     commit: 26e81c87b4e556e45d36f82651ecf8be5bf482f0
   # The MariHA benchmark: reused, never invoked from here.
+  # The pin is on its branch `dev_mario_skills`, which holds the scoring rules of the study.
   mariha:
     url: https://github.com/courtois-neuromod/MariHA.git
-    commit: af6065b85d1a88ef5639fe3e8e33283b43e58f6e
+    commit: 9ac6a1dbaacf11000359bafedae991e8fdce3e64
     tasks: false
 
 # `invoke verify` settings — all optional. See CLAUDE.md, "Verification".
