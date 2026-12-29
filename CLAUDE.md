@@ -69,6 +69,7 @@ never runs an analysis. It can be hardened the same way, with a container for it
 
 ## Handbook and review
 
+- **We change MariHA as little as possible.** We use what it already does, with its formats and names, and add something of our own only when the study cannot do without it. Before proposing a format, a tool or a decision, read how MariHA's `main` (its scripts included) and `mario.scenes` do it.
 - **The handbook decides, the paper reports.** Design choices, decisions and the log of runs live in the handbook (`handbook/`, its own repository). Do not record a decision here. When a component's pin moves, the handbook should have a run entry naming the commit: `invoke verify` warns otherwise.
 - **The review repository is private.** Addresses, emails and reviewer quotes stay in it. A commit or issue in this hub cites a feedback row id (`R2-014`), never its text. When `review/` is cloned, `invoke verify` fails if any of its addresses or quotes appears in a tracked file. An address published on purpose (the corresponding author's) goes under `verify: privacy_allow:`.
 
